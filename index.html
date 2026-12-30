@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>План дня</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="План дня"><meta name="theme-color" content="#86ccfb">
+<title>Todaylist</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Todaylist"><meta name="theme-color" content="#86ccfb">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@300;500&display=swap">
 <style>
@@ -35,18 +35,18 @@ main{display:grid;grid-template-columns:minmax(210px,248px) minmax(0,1fr) minmax
 .col{display:flex;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:thin}
 .card{background:var(--panel);border-radius:20px;padding:11px 14px;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.hd .ic{margin:-8px -10px -8px 0}
 @media(max-width:999px){main{margin-top:0}#pager{display:flex;order:9;width:100%;margin-top:clamp(54px,10vh,92px)}#pager button{flex:1;padding:0 4px;font-size:14px}main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}main::-webkit-scrollbar{display:none}main>*{flex:0 0 100%;scroll-snap-align:center}#app{gap:9px}}
-@media(max-width:600px){header h1{display:none}#theme{flex:1}#theme button{flex:1;padding:0 6px}}
+@media(max-width:600px){header h1{display:none}#theme{flex:1}#theme button{flex:1 0 auto;padding:0 7px;font-size:14px;white-space:nowrap}header{gap:6px}}
 </style>
 <div id="sky" aria-hidden="true"><canvas id="stars"></canvas><div id="sun"><i style="width:22%;height:22%;left:24%;top:28%"></i><i style="width:14%;height:14%;left:58%;top:54%"></i><i style="width:10%;height:10%;left:60%;top:22%"></i></div>
 <svg class="cloud" style="left:6%;top:12%" viewBox="0 0 200 70"><path d="M20 66a19 19 0 0 1 4-37 32 32 0 0 1 60-9 25 25 0 0 1 43 9 20 20 0 0 1 49 18 12 12 0 0 1-4 19z"/></svg>
 <svg class="cloud" style="left:66%;top:22%;animation-duration:130s" viewBox="0 0 200 70"><path d="M14 66a15 15 0 0 1 9-28 25 25 0 0 1 43-14 35 35 0 0 1 64 4 21 21 0 0 1 42 12 13 13 0 0 1 3 26z"/></svg>
 <svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="var(--far)" d="M0 140C140 60 260 50 400 110S660 20 820 80s250 60 380 0V300H0z"/><path fill="var(--mid)" d="M0 200c160-70 300-60 460-10s300-60 450-40 200 60 290 30V300H0z"/><path fill="var(--near)" d="M0 260c200-50 420-50 620-15s420 0 580-35V300H0z"/></svg></div>
 <div id="app">
-<header><h1 id="hello">План дня</h1>
+<header><h1 id="hello">Todaylist</h1>
 <div class="seg" id="theme" role="group" aria-label="Тема"><button data-th="auto">По солнцу</button><button data-th="day">День</button><button data-th="night">Ночь</button></div>
-<button class="sec ic" id="openset" aria-label="Настройки"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+<button class="sec ic" id="openw" aria-label="Виджеты"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.500 13.500v6M13.500 16.500h6"/></svg></button><button class="sec ic" id="openset" aria-label="Настройки"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 <button class="sec" id="install" hidden>Установить</button>
-<div class="seg" id="pager" role="group" aria-label="Экраны"><button data-pg="0">Погода, заметки</button><button data-pg="1">План</button><button data-pg="2">Таймер, дальше</button></div></header>
+<div class="seg" id="pager" role="group" aria-label="Экраны"><button data-pg="0">Погода, заметки</button><button data-pg="1">План</button><button data-pg="2">Помощник, таймер</button></div></header>
 <main id="main">
 <style>
 #wx .big{display:flex;align-items:center;gap:12px}#wx .big svg{width:52px;height:52px;flex:none}#wx .num{font-size:34px;font-weight:300}
@@ -81,11 +81,17 @@ main{display:grid;grid-template-columns:minmax(210px,248px) minmax(0,1fr) minmax
 <style>
 #ring{display:block;width:min(100%,140px);margin:2px auto 8px}#ring circle{fill:none;stroke-width:9}#ring .t{stroke:var(--line)}#ring .f{stroke:var(--acc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}#ring text{font:300 30px Unbounded,sans-serif;fill:var(--ink);text-anchor:middle}
 .row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}.row .sec{padding:0 6px}
-#nx h3{font-size:19px;line-height:1.2;overflow-wrap:anywhere}.kit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kit>*{font-size:14px;padding:6px 11px;border-radius:11px;background:var(--soft);border:1px solid var(--line)}
+#bud{text-align:center}#bud h2{overflow-wrap:anywhere}#bface{display:block;width:134px;height:140px;margin:0 auto;padding:0}#bface svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
+#bub{position:relative;background:var(--solid);border-radius:16px;padding:10px 12px;margin-top:6px;text-align:left}#bub::before{content:'';position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;background:inherit;rotate:45deg;border-radius:3px}#bsay{position:relative;font-size:15px;line-height:1.4;overflow-wrap:anywhere;margin-bottom:4px}#bsrc{flex:1;text-align:left}.bft{display:flex;align-items:center;margin:0 -8px -6px 0}.bft .ic{width:38px;color:var(--mut)}#bup[aria-pressed=true]{color:var(--acc)}#bup[aria-pressed=true] svg{fill:color-mix(in srgb,var(--acc) 30%,transparent)}#bsrc a{color:var(--acc)}#bask{text-align:left;margin-top:10px}
+.b-rays{transform-origin:150px 132px;animation:b-spin 50s linear infinite}.b-bob{animation:b-bob 3.800s ease-in-out infinite}.b-eye,.b-star,.b-mouth{transform-box:fill-box;transform-origin:center}.b-eye{animation:b-blink 4.600s infinite}.b-star{animation:b-tw 3s ease-in-out infinite}.b-arm{transform-box:fill-box;transform-origin:10% 90%;animation:b-wave 2.200s ease-in-out infinite}.b-act{transform-origin:150px 220px}
+.hop{animation:b-hop .8s cubic-bezier(.3,.7,.4,1) 2}.sway{animation:b-sway 1.600s ease-in-out}.peek .b-look{animation:b-peek 1.600s ease-in-out}.talk .b-mouth{animation:b-talk .28s ease-in-out infinite alternate}
+@keyframes b-spin{to{transform:rotate(360deg)}}@keyframes b-bob{50%{transform:translateY(-6px)}}@keyframes b-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}@keyframes b-wave{50%{transform:rotate(-20deg)}}@keyframes b-tw{50%{transform:scale(.55);opacity:.5}}@keyframes b-hop{0%,100%{transform:none}20%{transform:scale(1.06,.92)}55%{transform:translateY(-16px) scale(.97,1.04)}}@keyframes b-sway{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}@keyframes b-peek{25%,45%{transform:translateX(-8px)}65%,85%{transform:translateX(8px)}}@keyframes b-talk{to{transform:scaleY(.45)}}
+.kit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kit>*{font-size:14px;padding:6px 11px;border-radius:11px;background:var(--soft);border:1px solid var(--line)}
 footer{background:var(--panel);border-radius:18px;padding:7px 8px 7px 16px;display:flex;align-items:center;gap:14px;min-height:54px;position:relative;overflow:hidden}footer .num{font-size:22px}#nowt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nowp{position:absolute;left:0;bottom:0;height:4px;background:var(--acc)}
 </style>
-<section class="col" aria-label="Таймер, напоминания, следующее действие">
-<div class="card" id="nx"><h2 style="margin-bottom:8px">Дальше по плану</h2><div id="nxb"></div></div>
+<section class="col" aria-label="Помощник, таймер, напоминания">
+<div class="card" id="bud"><h2 id="bn">Помощник</h2><button type="button" id="bface" aria-label="Рассказать что-нибудь ещё"></button><div id="bub"><p id="bsay" aria-live="polite"></p><div class="bft"><small id="bsrc"></small><button type="button" class="ic" id="bup" aria-label="Интересно, больше такого"><svg class="i" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c2 0 3 1 2.500 3L13 10h5c1.500 0 2.300 1 2 2.500l-1.300 6C18.400 19.500 17.500 20 16.500 20H7"/></svg></button><button type="button" class="ic" id="bdn" aria-label="Скучно, меньше такого"><svg class="i" style="rotate:180deg" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c2 0 3 1 2.500 3L13 10h5c1.500 0 2.300 1 2 2.500l-1.300 6C18.400 19.500 17.500 20 16.500 20H7"/></svg></button></div></div>
+<form id="bask" hidden><label for="bname">Как меня назовёшь?</label><div class="row" style="flex-wrap:nowrap;margin-top:4px"><input id="bname" maxlength="16" autocomplete="off" placeholder="Имя"><button class="pri" style="flex:none">Назвать</button></div><small id="berr" role="alert" style="color:var(--bad)"></small></form></div>
 <div class="card"><h2>Таймер</h2><svg id="ring" viewBox="0 0 160 160" role="img" aria-label="Оставшееся время"><circle class="t" cx="80" cy="80" r="70"/><circle class="f" cx="80" cy="80" r="70" stroke-dasharray="439.8"/><text x="80" y="91" id="tt">25:00</text></svg><p class="s" id="tl2" style="text-align:center;margin-bottom:8px"></p>
 <div class="row" id="pres"><button class="sec" data-m="5">5</button><button class="sec" data-m="15">15</button><button class="sec" data-m="25">25</button><button class="sec" data-m="45">45</button><input id="tm" type="number" min="1" max="600" placeholder="Свои минуты" aria-label="Свои минуты" style="flex:1 1 100%;text-align:center"></div>
 <div class="row" style="margin-top:8px"><button class="pri" id="tgo">Старт</button><button class="sec" id="trs">Сброс</button></div></div>
@@ -103,6 +109,7 @@ label{font-size:14px;color:var(--mut);display:block}label>input,label>select{mar
 .slot{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 12px;background:var(--solid);border:2px solid transparent}.slot[aria-pressed=true]{border-color:var(--acc)}.slot b{font:500 17px Unbounded,sans-serif}.slot span{font-size:14px;line-height:1.3}
 .kit button{min-height:40px}.kit [aria-pressed=false]{opacity:.55;text-decoration:line-through}
 .kit label{display:flex;gap:7px;align-items:center;color:var(--ink);min-height:40px;cursor:pointer}.kit input[type=checkbox],.ck input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc);flex:none}.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}
+#openw{position:relative}#openw.dot::after{content:"";position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--bad)}#wd h3{font-size:17px;margin-bottom:4px}#wd ol{margin:8px 0;padding-left:22px}#wd li{padding:3px 0}#wd section{border-top:1px solid var(--line);padding-top:12px}#wd a.pri{display:grid;place-items:center;min-height:44px;border-radius:14px;text-decoration:none}#wbs{display:flex;flex-direction:column;gap:14px}
 #toast{position:fixed;left:50%;bottom:84px;translate:-50% 0;background:#12314f;color:#fff;border-radius:16px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;z-index:9;max-width:calc(100vw - 24px)}#toast button{color:#ffe894;font-weight:600}
 </style>
 <dialog id="ed" aria-labelledby="edh"><form class="dlg" id="ef" autocomplete="off"><div class="hd"><h2 id="edh">Новое дело</h2><button type="button" class="ic" data-x aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -114,7 +121,11 @@ label{font-size:14px;color:var(--mut);display:block}label>input,label>select{mar
 <dialog id="dd"><div class="dlg" id="ddb"></div></dialog>
 <dialog id="sd" aria-label="Настройки"><form class="dlg" id="sf"><div class="hd"><h2>Настройки</h2><button type="button" class="ic" data-x aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <label>Город для погоды и солнца<input id="s-city" placeholder="Например, Астана"></label><div class="two"><label>Подъём<input id="s-wake" type="time" required></label><label>Отбой<input id="s-sleep" type="time" required></label></div><label>Предупреждать до начала, мин<input id="s-lead" type="number" min="0" max="120" required></label>
-<div id="s-src"><p class="s">Что показывать в «Важном»</p></div><p class="s">Уведомления других приложений телефона (мессенджеры, игры) веб-приложению недоступны: система их не отдаёт.</p><button type="button" class="sec" id="nperm" hidden>Разрешить системные уведомления</button><div class="row"><button type="button" class="sec" id="exp">Скачать копию плана</button><button type="button" class="sec" id="imp">Загрузить копию</button></div><input type="file" id="impf" accept=".json,application/json" hidden aria-label="Файл копии"><p class="s">План хранится только на этом устройстве. Чтобы перенести его на другое, скачай копию здесь и загрузи там.</p><button class="pri">Сохранить</button></form></dialog>
+<div class="two"><label>Имя помощника<input id="s-buddy" maxlength="16" placeholder="Придумай имя" autocomplete="off"></label><label class="ck" style="align-self:end"><input type="checkbox" id="s-news">Рассказывает новости</label></div><p class="s" id="s-err" role="alert" style="color:var(--bad)"></p><div id="s-src"><p class="s">Что показывать в «Важном»</p></div><p class="s">Уведомления других приложений телефона (мессенджеры, игры) веб-приложению недоступны: система их не отдаёт.</p><button type="button" class="sec" id="nperm" hidden>Разрешить системные уведомления</button><div class="row"><button type="button" class="sec" id="exp">Скачать копию плана</button><button type="button" class="sec" id="imp">Загрузить копию</button></div><input type="file" id="impf" accept=".json,application/json" hidden aria-label="Файл копии"><p class="s">План хранится только на этом устройстве. Чтобы перенести его на другое, скачай копию здесь и загрузи там.</p><button class="pri">Сохранить</button></form></dialog>
+<dialog id="wd" aria-labelledby="wdh"><div class="dlg"><div class="hd"><h2 id="wdh">Виджеты</h2><button type="button" class="ic" data-x aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="wbs">
+<section id="w-pc"><h3>Окошко поверх экрана на компьютере</h3><p class="s">Маленькое окно с солнцем, текущим делом и списком. Висит поверх других программ, пока открыт Todaylist: его можно свернуть, но не закрывать.</p><button class="pri" id="pipgo" style="width:100%;margin-top:8px">Открыть окошко</button><p class="s" id="pipno" hidden>Этот браузер так не умеет. На компьютере открой план в Chrome или Edge.</p></section>
+<section id="w-ios"><h3>Виджет на iPhone</h3><p class="s">Веб-приложения не могут сами ставить виджеты на iPhone, поэтому нужен бесплатный Scriptable из App Store.</p><ol><li>Установи <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener" style="color:var(--acc)">Scriptable</a>.</li><li>Нажми «Скопировать код». В Scriptable нажми «+», вставь код и назови скрипт <b>PlanDnya</b>.</li><li>Вернись сюда и нажми «Отправить план в виджет».</li><li>Удерживай экран «Домой», добавь виджет Scriptable, затем удерживай его, нажми «Изменить виджет» и выбери скрипт PlanDnya.</li></ol><div style="display:grid;gap:8px"><button class="sec" id="wcopy">Скопировать код</button><a class="pri" id="wsend" href="#">Отправить план в виджет</a></div><p class="s" style="margin-top:8px">Виджет получает план на 14 дней. После изменений нажми «Отправить» ещё раз: о них напомнит точка на кнопке виджетов.</p></section>
+<section id="w-win"><h3>Панель виджетов Windows 11</h3><p class="s">Экспериментальная функция Microsoft Edge. Открой сайт в Edge, установи его как приложение, нажми Win + W, затем «+» и выбери Todaylist. Если его нет в списке, включи режим разработчика в параметрах Windows.</p></section></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Отменить</button></div>
 <script>
 /* ---------- Подбор времени и вещей ---------- */
@@ -196,7 +207,7 @@ function sky(anim){const m=nowM(),{rise,set:st}=sunTimes(today()),day=m>=rise&&m
  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===th));
  const night=((m-st+1440)%1440)/(rise+1440-st),p=t==='day'?Math.max(0,Math.min(1,(m-rise)/(st-rise))):day?0:night;cancelAnimationFrame(raf);
  if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return paint(t,p);const t0=performance.now(),go=n=>{const k=Math.min(1,(n-t0)/1800);paint(t,p*(1-(1-k)**3));if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
-function paint(t,p){const A=t==='day'?DAY:NIGHT;let i=A.findIndex(a=>a[0]>=p);if(i<1)i=1;const a=A[i-1],b=A[i],k=(p-a[0])/(b[0]-a[0]),s=$('sky');['--s1','--s2','--orb'].forEach((v,j)=>s.style.setProperty(v,mix(a[j+1],b[j+1],k)));
+let sunP=0;function paint(t,p){sunP=p;const A=t==='day'?DAY:NIGHT;let i=A.findIndex(a=>a[0]>=p);if(i<1)i=1;const a=A[i-1],b=A[i],k=(p-a[0])/(b[0]-a[0]),s=$('sky');['--s1','--s2','--orb'].forEach((v,j)=>s.style.setProperty(v,mix(a[j+1],b[j+1],k)));
  /* горизонт — верхний край окон: светило всегда остаётся на открытом небе */
  const o=$('sun'),r=o.offsetWidth,W=s.offsetWidth,pg=$('pager'),hz=(pg.offsetParent?pg:$('main')).getBoundingClientRect().top,lo=hz-r*.12,hi=Math.min(lo,r/2+(W<=600?$('theme').getBoundingClientRect().bottom+6:14));o.style.transform=`translate(${(.08+.84*p)*W-r/2}px,${lo-(lo-hi)*Math.sin(Math.PI*p)-r/2}px)`}
 function stars(){const c=$('stars'),W=c.width=innerWidth,Y=c.height=innerHeight*.75,g=c.getContext('2d');let q=7;const R=()=>(q=q*16807%2147483647)/2147483647;g.fillStyle='#fff';for(let i=0;i<130;i++){g.globalAlpha=.3+R()*.7;g.beginPath();g.arc(R()*W,R()*Y,.5+R()*1.2,0,7);g.fill()}}
@@ -281,10 +292,184 @@ $('pres').onclick=e=>{if(e.target.dataset.m)timer(+e.target.dataset.m)};$('tm').
 /* ---------- Сейчас и дальше ---------- */
 function flow(){const s=today(),m=nowM(),L=occ(s),n=new Date();$('clk').textContent=P(n.getHours())+':'+P(n.getMinutes());
  const c=L.filter(i=>i.start<=m&&i.start+i.dur>m&&!isDone(i,s)).pop(),x=L.find(i=>i.start>m&&!isDone(i,s));$('nowt').textContent=c?`${c.title}, до ${hm(c.start+c.dur)}`:x?`Свободно до ${hm(x.start)}`:'Свободное время';$('nowd').hidden=!(c&&c.type==='task');$('nowd').onclick=()=>finish(c.id,s);$('nowp').style.width=c?(m-c.start)/c.dur*100+'%':0;
- let y=x,ys=s;if(!y){ys=plus(s,1);y=occ(ys)[0]}H($('nxb'),y?`<button data-go="${y.id}" data-s="${ys}" style="text-align:left;padding:0;width:100%"><h3>${esc(y.title)}</h3><p class="s">${ys===s?`${hm(y.start)}, через ${dur(y.start-m)}`:`Завтра в ${hm(y.start)}`}</p></button>${y.kit?.length?`<div class="kit">${y.kit.slice(0,4).map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}`:'<p class="empty">Впереди ничего не запланировано.</p>');
  const S=set();for(const i of L){if(isDone(i,s))continue;const b=i.start-m;if(b>0&&b<=S.lead)notice(`s${i.id}${s}${i.start}`,'start',`Через ${b} мин: ${i.title}`+(i.kit?.length?`. Приготовь: ${i.kit.slice(0,3).join(', ').toLowerCase()}`:''));const o=m-i.start-i.dur;if(i.type==='task'&&o>=5&&o<180)notice(`l${i.id}${s}${i.start}`,'late',`Не отмечено: ${i.title}. Открой дело и выбери «Другое время», если не успел.`)}
  for(const r of list('rem'))if(r.t<=Date.now()&&Date.now()-r.t<864e5)notice('r'+r.id+r.t,'rem',r.text)}
-$('nxb').onclick=e=>{const b=e.target.closest('[data-go]');if(b)detail(b.dataset.go,b.dataset.s)};
+/* ---------- Мини-ИИ: выбирает интересные факты и учится на оценках ---------- */
+const STOP=new Set('который которая которые которого только после перед через более менее также этого своей своего чтобы когда может можно около почти самый самая самое одним одного одной первый первая первое стала стали между потому поэтому'.split(' '));
+/* слово сводим к короткой основе: «планеты» и «планетой» дают один признак */
+const words=s=>[...new Set((s.toLowerCase().replace(/ё/g,'е').match(/[a-zа-я]{4,}/g)||[]).filter(w=>!STOP.has(w)).map(w=>w.replace(/(?:ами|ями|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|[аяоеуюыиьй])$/,'').slice(0,5)))];
+const SEED={1.1:'космос космический планета звезда солнце луна марс юпитер галактика вселенная ракета спутник астероид комета телескоп динозавр животное животные птица птицы рыба насекомое муравей пчела кошка собака медведь кит акула паук бабочка дерево растение океан вулкан ледник пещера робот компьютер программа программист игра игры алгоритм математик математика физика физик химик химия учёный учёные открытие эксперимент изобрёл изобретатель теорема число мозг казахстан рекорд самолёт поезд мост роботы видеоигра шахматы',.5:'древний древние гора озеро остров пустыня город музей замок башня книга язык слово буква письменность музыка фильм мультфильм спорт олимпийский чемпион еда шоколад сыр кофе чай скорость метров километров','-0.8':'депутат губернатор президент партия выборы министр епископ архиепископ монастырь церковь генерал полковник политик сенатор чиновник суд закон император король герцог граф барон футболист губерния священник'};
+const BASE={};for(const k in SEED)for(const w of words(SEED[k]))BASE[w]=+k;
+const NOPE=/убий|стрипт|боеприп|рабск|убит|убива|убил|маньяк|насил|изнас|секс|эрот|порно|прости[тц]|фалл|гомосекс|гей|лгбт|казн|расстрел|повеш|самоуб|суицид|террор|теракт|нацис|фашис|гитлер|геноц|холокост|войн|воен|погиб|смерт|труп|наркот|героин|кокаин|пыт[ка]|рабств|рабын|концлаг|катастроф|жертв|скончал|умер|тюрьм|колони|алког|водк|голый|голая|обнаж|любовниц|аборт|кастр|коллабор|оккуп|преступ|взорв|бомб|сталин|репресс|путин|трамп|украин|крым|зеленск/i;
+let ML={w:{},n:0};
+const rate=s=>{const f=words(s);let z=0;for(const w of f)z+=(ML.w[w]||0)+(BASE[w]||0);return 1/(1+Math.exp(-z/Math.sqrt(f.length||1)))};
+/* один шаг логистической регрессии: y=1 нравится, y=0 нет */
+function learn(s,y){const g=y-rate(s);for(const w of words(s))ML.w[w]=Math.max(-3,Math.min(3,((ML.w[w]||0)+1.6*g)));ML.n++}
+/* разбор страницы архива рубрики «Знаете ли вы» */
+function parseWiki(t){const out=[];for(let l of t.replace(/<!--[\s\S]*?-->/g,'').split('\n')){if(!/^\*[^*:]/.test(l))continue;const b=l.match(/'''[^\]]*?\[\[([^\]|#]+)/)||l.match(/\[\[([^\]|#:]+)/);
+ l=l.slice(1).replace(/<ref[\s\S]*?(?:<\/ref>|\/>)/g,'').replace(/\{\{(?:наилл|на илл|илл)[^{}]*\}\}/gi,'').replace(/\((?:на илл|на фото|см\. илл)[^)]*\)/gi,'');
+ for(let i=0;i<3;i++)l=l.replace(/\{\{(?:iw|iw2|не переведено[^|{}]*|нп\d?|s)\|([^{}|]*)(?:\|([^{}|]*))?[^{}]*\}\}/gi,(m,a,c)=>c||a).replace(/\{\{(?:nobr|nowrap|s|lang\|[a-z-]+|lang-[a-z]+)\|([^{}|]*)\}\}/gi,'$1').replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]/g,'$1');
+ l=l.replace(/\{\{!\}\}|'{2,}/g,'').replace(/<[^>]+>/g,'').replace(/&nbsp;|\u00a0/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:!?)])/g,'$1').trim();
+ if(l.length<45||l.length>230||/[{}\[\]|=]/.test(l)||/^[а-я]/.test(l)||NOPE.test(l))continue;out.push({x:/[.!?…»]$/.test(l)?l:l+'.',p:b?b[1].trim():''})}return out}
+/* ---------- Помощник ---------- */
+const FACTS=`Свет от Солнца летит до Земли примерно 8 минут 20 секунд.
+Молния горячее поверхности Солнца примерно в пять раз.
+У осьминога три сердца, и кровь у него голубая.
+Венера делает оборот вокруг своей оси дольше, чем вокруг Солнца: 243 земных дня против 225.
+На Луне нет ветра, поэтому следы космонавтов могут держаться миллионы лет.
+В Солнце поместился бы примерно миллион таких планет, как Земля.
+Солнце теряет около 4 миллионов тонн массы каждую секунду, превращая её в энергию.
+Юпитер тяжелее всех остальных планет Солнечной системы вместе взятых, в два с лишним раза.
+Сатурн легче воды: его средняя плотность меньше, чем у неё.
+Самая высокая гора Солнечной системы, Олимп на Марсе, примерно в два с половиной раза выше Эвереста.
+Закаты на Марсе голубые.
+Нейтронная звезда весит больше Солнца, а размером всего с город.
+МКС облетает Землю примерно за 90 минут, поэтому космонавты видят около 16 рассветов в сутки.
+Луна отдаляется от Земли почти на 4 сантиметра в год.
+Свет далёких звёзд шёл к нам сотни и тысячи лет: глядя на небо, мы видим прошлое.
+В космосе металл может слипаться без нагрева: это называется холодная сварка.
+«Вояджер-1» запустили в 1977 году, и это самый далёкий от Земли аппарат, созданный людьми.
+Год на Нептуне длится около 165 земных лет.
+Уран вращается почти «лёжа на боку»: его ось наклонена примерно на 98 градусов.
+Байконур в Казахстане стал первым космодромом в мире: отсюда полетели первый спутник и Юрий Гагарин.
+Яблони родом из Казахстана: предок домашних яблок до сих пор растёт в горах у Алматы.
+Лошадей одомашнивали уже больше пяти тысяч лет назад, и древние следы этого нашли в Ботае на севере Казахстана.
+Казахстан самая большая в мире страна без выхода к океану.
+Озеро Балхаш наполовину пресное, наполовину солёное.
+Каспийское море на самом деле самое большое озеро в мире.
+Тюльпаны пришли в Европу из Азии: много диких видов растёт в степях и горах Казахстана.
+Байкал самое глубокое озеро планеты, в нём около пятой части жидкой пресной воды с поверхности Земли.
+Антарктида самая большая пустыня в мире: осадков там почти нет.
+Самое сухое место с погодными станциями находится в пустыне Атакама в Чили.
+Эверест растёт на несколько миллиметров в год.
+Тихий океан больше всей суши Земли вместе взятой.
+Около половины кислорода на Земле производят обитатели океана, в основном планктон.
+Самое глубокое место океана, Марианская впадина, глубже, чем высота Эвереста.
+Самая длинная горная цепь на Земле спрятана под водой: это срединно-океанические хребты.
+В Исландии почти всё электричество получают от воды и тепла земли.
+Одно облако может весить сотни тонн, но держится в воздухе, потому что капли крошечные.
+Радуга на самом деле круг, просто с земли обычно видна только дуга.
+Каждую секунду на Земле сверкает около 40–50 молний.
+Горячая вода иногда замерзает быстрее холодной: это эффект Мпембы, и учёные до сих пор о нём спорят.
+Лёд плавает, потому что вода при замерзании расширяется примерно на 9 процентов.
+Стекло твёрдое, но внутри у него нет кристаллического порядка, как у льда или соли.
+Алмаз и грифель карандаша состоят из одного и того же углерода.
+Гелий сначала открыли на Солнце и только потом нашли на Земле.
+Менделеев оставил в таблице пустые места и предсказал элементы, которых тогда никто не видел.
+Абсолютный ноль равен минус 273,15 градуса, холоднее быть не может.
+Звук в воде бежит примерно в четыре раза быстрее, чем в воздухе.
+Щелчок кнута это маленький хлопок от преодоления скорости звука.
+Чайная ложка вещества нейтронной звезды весила бы миллиарды тонн.
+GPS учитывает теорию относительности, иначе ошибка росла бы на километры в день.
+Если сложить все числа от 1 до 100, получится 5050. По легенде, юный Гаусс посчитал это за минуту.
+Простых чисел бесконечно много, это доказал ещё Евклид больше двух тысяч лет назад.
+В комнате из 23 человек шанс, что у двоих совпадёт день рождения, уже больше половины.
+Карточную колоду из 52 карт можно перемешать способами, число которых записывается 68 цифрами.
+Знак равенства придумал Роберт Рекорд в 1557 году: он решил, что нет ничего равнее двух параллельных линий.
+Слово «алгоритм» произошло от имени учёного аль-Хорезми.
+Слово «алгебра» пришло из названия арабской книги IX века.
+Лист Мёбиуса имеет только одну сторону. Склей полоску бумаги с перекрутом и проверь.
+Число пи не заканчивается и не повторяется.
+В 1947 году в реле компьютера Mark II нашли настоящую моль и вклеили её в журнал.
+Python назван в честь комиков «Монти Пайтон», а не змеи.
+Первый сайт в мире появился в начале 1990-х, и его копия до сих пор открывается.
+Первую программу для вычислительной машины описала Ада Лавлейс ещё в 1843 году.
+Компьютер корабля «Аполлон» имел около 4 килобайт оперативной памяти.
+QWERTY-раскладку придумали для пишущих машинок в XIX веке.
+Первая компьютерная мышь была деревянной.
+В одном байте 8 бит, и он хранит 256 разных значений.
+Первое сообщение по сети ARPANET должно было быть «login», но система упала после «lo».
+Кошки спят в среднем 12–16 часов в сутки.
+Отпечаток носа у каждой собаки уникален, как отпечаток пальца у человека.
+Колибри умеют летать назад.
+Сердце синего кита весит больше сотни килограммов.
+Синий кит самое крупное животное за всю известную историю Земли.
+Язык жирафа длиной около полуметра и тёмного цвета.
+Морские выдры иногда держатся за лапы во сне, чтобы их не разнесло течением.
+Пчёлы танцем показывают друг другу, где найти цветы.
+Чтобы сделать килограмм мёда, пчёлы посещают миллионы цветков.
+Мёд почти не портится: в древних гробницах находили очень старый мёд.
+Вороны узнают лица людей и помнят тех, кто их обидел.
+Муравьи могут нести груз во много раз тяжелее себя.
+Тихоходки пережили открытый космос.
+Акулы появились раньше деревьев.
+Тираннозавр жил ближе по времени к нам, чем к стегозавру.
+Птицы это потомки динозавров.
+Морские звёзды обходятся без мозга.
+У улитки могут быть тысячи крошечных зубов.
+Фламинго розовые из-за еды: цвет дают рачки и водоросли.
+Пингвины живут и рядом с экватором, на Галапагосских островах.
+Белая шерсть полярного медведя скрывает чёрную кожу.
+Совы не могут двигать глазами, поэтому поворачивают голову до 270 градусов.
+Банан с точки зрения ботаники ягода, а клубника нет.
+Арахис не орех, а бобовое, родственник гороха.
+Морковь раньше чаще была фиолетовой и жёлтой, оранжевая стала главной позже.
+Бамбук один из самых быстрых: некоторые виды растут почти на метр в день.
+Самое старое известное дерево старше 4800 лет.
+Острота перца это не вкус, а сигнал боли и жара.
+Мозг тратит около пятой части энергии тела, хотя весит около двух процентов.
+Во сне мозг закрепляет выученное за день, поэтому перед экзаменом полезнее выспаться.
+Вспоминать ответ самому полезнее для памяти, чем перечитывать конспект.
+Повторять материал с перерывами в несколько дней эффективнее, чем зубрить за один вечер.
+У взрослого человека 206 костей, а у младенца их больше: потом часть срастается.
+Самая маленькая кость человека находится в ухе.
+Утром ты чуть выше, чем вечером: за день позвоночник немного сжимается.
+Глаз человека различает миллионы оттенков.
+Отпечатки пальцев есть и у коал, причём очень похожие на человеческие.
+Шахматных партий возможно больше, чем атомов в наблюдаемой Вселенной.
+Оксфордский университет старше империи ацтеков.
+Клеопатра жила ближе ко времени полёта на Луну, чем к постройке пирамиды Хеопса.
+Эйфелева башня летом чуть выше: металл расширяется от тепла.
+Великую Китайскую стену с Луны не видно, это миф.
+Самая короткая война в истории длилась меньше часа: Британия против Занзибара, 1896 год.
+Бумагу изобрели в Китае около двух тысяч лет назад.
+Первая Нобелевская премия по физике досталась Рентгену в 1901 году за рентгеновские лучи.
+Мария Кюри получила Нобелевские премии в двух разных науках: физике и химии.
+Марафон длиной 42 километра 195 метров закрепили после Олимпиады 1908 года в Лондоне.
+Английская фраза «The quick brown fox jumps over the lazy dog» содержит все буквы алфавита.
+Самая частая буква в английских текстах это e, а в русских о.
+Слово «set» в английском один из рекордсменов по числу значений: в больших словарях их сотни.`.split('\n');
+/* имя: проверка на ругательства, в том числе с цифрами и латиницей вместо букв */
+const BAD_RU=/^(?:.*(?:ху[йеяюи]|пизд|пезд|бля[дт]|муда[кч]|мудил|мудоз|пид[оа]р|педик|залуп|дроч|шлюх|шалав|г[ао]ндон|долбо[её]|говн|жоп|ублюд|уеб|заеб|наеб|выеб|съеб|доеб|проеб|разъеб|ебан|ебат|ебал|ебну|ебуч|дебил|идиот|придур|мраз|засран|сперм|котак|кутак|сигей|сиктир|нигер)|бля|еб|хер(?!ув|сон)|сук(?!у)|чмо|лох$|урод|даун|тварь|тупой|трах|секс|порн|член$|сра[лнчт]|сс[аы])/,BAD_EN=/fuck|fuk|shit|bitch|cunt|dick(?!en)|cock$|pussy|nigg|whore|slut|bastard|asshole|fagg?ot|porn|sex|rape|hitler|nazi|huy|hui$|blyat|blya|pizd|pidor|suka$|^suka|mudak|ebat|eblan/;
+function badName(s){const x=s.toLowerCase().replace(/ё/g,'е'),ru=x.replace(/[a-z0-9@$қіөүұғңәһ]/g,c=>({a:'а',b:'в',c:'с',e:'е',h:'н',k:'к',m:'м',o:'о',p:'р',t:'т',x:'х',y:'у',u:'и',i:'и',0:'о',3:'з',4:'ч',6:'б','@':'а',$:'с',қ:'к',і:'и',ө:'о',ү:'у',ұ:'у',ғ:'г',ң:'н',ә:'а',һ:'х'})[c]||c).replace(/[^а-я]/g,'').replace(/(.)\1+/g,'$1'),en=x.replace(/[0-9@$а-я]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s',а:'a',е:'e',о:'o',с:'c',р:'p',х:'x',у:'y',к:'k'})[c]||c).replace(/[^a-z]/g,'');return BAD_RU.test(ru)||BAD_EN.test(en)||BAD_EN.test(en.replace(/(.)\1+/g,'$1'))}
+const nameErr=s=>!/^[\p{L}\p{N}][\p{L}\p{N} .\-]{0,15}$/u.test(s)||!/\p{L}/u.test(s)?'Имя: до 16 букв, можно цифры, пробел и дефис.':badName(s)?'Без ругательств, придумай другое имя.':'';
+/* облик: утро, день, вечер — солнце; ночь — луна */
+function look(){const m=nowM(),{rise,set:st}=sunTimes(today());if(document.documentElement.dataset.t==='night')return'night';return m>=rise&&m<rise+150?'dawn':m>=st-90||m<rise?'dusk':'day'}
+const LOOK={dawn:['#ffd98a','#ffc470','#ffc27a','#ffab84','#ff9d92'],day:['#ffd23f','#ffbf2e','#ffb52e','#f5a11f','#ff9a6b'],dusk:['#ffb84d','#ff9d45','#ff8f4a','#ee8238','#ff7d63'],night:['#e6e2fb','#c3bdea','#ffe894','#a9a2dc','#c9a5e6']};
+function face(k){const[b,sh,ray,arm,ck]=LOOK[k],n=k==='night',R='<path d="M136 42Q150 -8 164 42z"/><path d="M136 222Q150 272 164 222z"/>',eye=x=>`<g class="b-eye"><ellipse cx="${x}" cy="124" rx="11" ry="${n||k==='dawn'?11:15}" fill="#2e2440"/><circle cx="${x+4}" cy="119" r="4.500" fill="#fff"/></g>`+(n||k==='dawn'?`<path d="M${x-15} ${n?122:117}q15-${n?14:12} 30 0l-1-12h-28z" fill="${b}"/>`:'');
+ return`<svg viewBox="16 -14 268 280" role="img" aria-label="${n?'Помощник-луна в ночном колпаке':'Помощник-солнце'}"><g class="b-act"><g class="b-bob">${n?`<g fill="${ray}">${[[40,50,0],[262,150,1.2],[52,190,2]].map(([x,y,d])=>`<path class="b-star" style="animation-delay:-${d}s" d="M${x} ${y-13}q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13z"/>`).join('')}</g>`:`<g class="b-rays" fill="${ray}">${[0,30,60,90,120,150].map(a=>`<g transform="rotate(${a} 150 132)">${R}</g>`).join('')}</g>`}
+<path d="M74 160Q46 176 44 200" fill="none" stroke="${arm}" stroke-width="15" stroke-linecap="round"/><g class="b-arm"><path d="M226 152Q256 138 262 104" fill="none" stroke="${arm}" stroke-width="15" stroke-linecap="round"/><circle cx="263" cy="98" r="12" fill="${b}"/></g>
+<circle cx="150" cy="132" r="84" fill="${b}"/><path d="M150 216a84 84 0 0 0 74-124 90 90 0 0 1-132 100 84 84 0 0 0 58 24z" fill="${sh}"/>${n?`<g fill="${sh}"><circle cx="98" cy="160" r="9"/><circle cx="203" cy="98" r="10"/><circle cx="188" cy="176" r="6"/></g>`:'<ellipse cx="112" cy="88" rx="22" ry="12" fill="#fff" opacity=".5" transform="rotate(-32 112 88)"/>'}
+<g class="b-look">${eye(122)}${eye(178)}</g><ellipse cx="100" cy="150" rx="13" ry="8" fill="${ck}"/><ellipse cx="200" cy="150" rx="13" ry="8" fill="${ck}"/>
+<g class="b-mouth">${n?'<path d="M138 154q12 11 24 0" fill="none" stroke="#5a4a86" stroke-width="5" stroke-linecap="round"/>':k==='dusk'?'<path d="M133 152Q150 172 167 152z" fill="#8a3420"/>':'<path d="M130 150Q150 180 170 150z" fill="#8a3420"/><path d="M140 163q10 8 20 0-10-7-20 0z" fill="#ff8a76"/>'}</g>
+${n?'<path d="M82 84Q104 2 196 14q48 8 52 54-26-26-42-14l10 26q-68-34-134 4z" fill="#5b4bc4"/><path d="M78 90q72-44 144-4l-5-17q-68-36-134 2z" fill="#f1efff"/><circle cx="249" cy="72" r="13" fill="#ffe894"/>':''}
+<path d="M84 184q66 44 132 0l7 19q-73 48-146 0z" fill="#2f8fd8"/><path d="M186 206l30-10 14 46-26 6z" fill="#1f74b8"/><path d="M190 222l33-10M194 235l33-9" stroke="#bfe2fb" stroke-width="5"/></g></g></svg>`}
+/* что говорит: через раз новость, если есть новая, иначе факт, выбранный мини-ИИ */
+let B=LS.get('bud',{});const saveB=()=>LS.set('bud',B),STEP=3e5;ML=LS.get('ml',ML);
+/* запас: встроенные факты + файл facts.json + то, что найдено в интернете; услышанное не повторяется */
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+let base=FACTS.map(x=>({x})),net=LS.get('net',[]),heard=new Set(LS.get('heard',[]));
+fetch('facts.json').then(r=>r.ok?r.json():[]).then(a=>{base=base.concat(a.map(f=>({x:f[0],p:f[1],s:'Википедия'})))}).catch(()=>{});
+const wikiU=f=>f.u||(f.p?'https://ru.wikipedia.org/wiki/'+encodeURIComponent(f.p.replace(/ /g,'_')):'');
+function pick(){let P=base.concat(net).filter(f=>!heard.has(hsh(f.x)));if(!P.length){heard=new Set();P=base}
+ /* из 14 случайных берём лучший по мнению модели, а в одном случае из шести любой: так она пробует новое */
+ const T=Array.from({length:14},()=>P[Math.floor(Math.random()*P.length)]),f=Math.random()<1/6?T[0]:T.sort((a,b)=>rate(b.x)-rate(a.x))[0];heard.add(hsh(f.x));LS.set('heard',[...heard].slice(-8000));return f}
+function say(){const seen=B.seen||[],nw=set().news!==false&&B.last!=='n'&&(B.news||[]).find(x=>!seen.includes(x.x));if(nw){B.cur={...nw,n:1};B.last='n';B.seen=[nw.x,...seen].slice(0,80)}else{B.cur=pick();B.last='f'}
+ B.v=0;B.t=Date.now();saveB();drawB();act('talk',2200);more()}
+function vote(y){if(!B.cur||B.v)return;learn(B.cur.x,y);LS.set('ml',ML);if(y){B.v=1;saveB();drawB();act('hop',1600)}else say()}
+/* когда новых фактов мало, берём случайный месяц из архива рубрики «Знаете ли вы» (с марта 2006 года) */
+let mBusy=false;
+async function more(){if(mBusy||net.filter(f=>!heard.has(hsh(f.x))).length>=30||Date.now()-(B.mt||0)<6e5)return;mBusy=true;B.mt=Date.now();saveB();try{const n=new Date(),all=(n.getFullYear()-2006)*12+n.getMonth()-2,done=B.mon||[];let k,i=0;do k=Math.floor(Math.random()*all);while(done.includes(k)&&++i<80);
+ const m=k+2,t=(2006+Math.floor(m/12))+'-'+P(m%12+1),r=await fetch('https://ru.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent('Проект:Знаете ли вы/Архив рубрики/'+t));if(!r.ok)throw 0;
+ const c=(await r.json()).query.pages[0].revisions?.[0].slots.main.content||'',a=parseWiki(c).filter(f=>rate(f.x)>=.5);B.mon=[...done,k].slice(-400);net=net.filter(f=>!heard.has(hsh(f.x))).concat(a.map(f=>({...f,s:'Википедия'}))).slice(-250);LS.set('net',net);saveB()}catch{}mBusy=false}
+let actT;function act(c,ms){const g=$('bface').querySelector('.b-act');if(!g)return;g.classList.remove('hop','sway','peek','talk');void g.getBoundingClientRect();g.classList.add(c);clearTimeout(actT);actT=setTimeout(()=>g.classList.remove(c),ms)}
+function drawB(){const nm=set().buddy||'',c=B.cur;H($('bface'),face(look()));$('bn').textContent=nm||'Помощник';$('bask').hidden=!!nm;$('bsay').textContent=c?.x||'';H($('bsrc'),c?(c.n?'Новость':'Факт')+(c.s?', '+esc(c.s):'')+(/^https:\/\//.test(wikiU(c))?` <a href="${esc(wikiU(c))}" target="_blank" rel="noopener">Подробнее</a>`:''):'');$('bup').disabled=$('bdn').disabled=!c||!!B.v;$('bup').setAttribute('aria-pressed',!!B.v)}
+let idleN=0;function buddyTick(){if(document.hidden)return;if(!B.cur||Date.now()-(B.t||0)>=STEP)say();H($('bface'),face(look()));if(++idleN%11===0)act(['hop','sway','peek'][Math.floor(Math.random()*3)],1600);if(idleN%60===20)news()}
+$('bup').onclick=()=>vote(1);$('bdn').onclick=()=>vote(0);$('bface').onclick=()=>{say();act('hop',1600)};$('bask').onsubmit=e=>{e.preventDefault();const v=$('bname').value.trim(),er=nameErr(v);$('berr').textContent=er;if(er)return;put('settings',{...set(),k:'set',buddy:v});toast('Приятно познакомиться! Я '+v);act('hop',1600)};
+/* новости: главная страница русской Википедии; грустные заголовки весёлому помощнику не даём */
+const SAD=/погиб|умер|скончал|убит|убий|ранен|жертв|теракт|взрыв|катастроф|крушен|войн|воен|удар|обстрел|наступлен|атак|казн|смерт|пожар|землетряс/i;let nBusy=false;
+async function news(){if(nBusy||set().news===false||Date.now()-(B.nt||0)<144e5)return;nBusy=true;B.nt=Date.now()-126e5;try{const get=async s=>{const r=await fetch('https://ru.wikipedia.org/api/rest_v1/feed/featured/'+s.replaceAll('-','/'));if(!r.ok)throw 0;return(await r.json()).news||[]};let a=await get(today()).catch(()=>[]);if(!a.length)a=await get(plus(today(),-1));
+ B.news=a.map(n=>({x:new DOMParser().parseFromString(n.story||'','text/html').body.textContent.replace(/\s+/g,' ').replace(/ ([.,;:!?])/g,'$1').trim().slice(0,260),s:'Википедия',u:String(n.links?.[0]?.content_urls?.desktop?.page||'')})).filter(n=>n.x.length>20&&!SAD.test(n.x)).slice(0,10);B.nt=Date.now()}catch{}saveB();nBusy=false}
 /* ---------- Погода: Open-Meteo, без ключа ---------- */
 const WI={sun:'<circle cx="24" cy="24" r="10" fill="#ffcb3d"/><path stroke="#ffcb3d" stroke-width="3" stroke-linecap="round" d="M24 5v4M24 39v4M5 24h4M39 24h4M11 11l3 3M34 34l3 3M11 37l3-3M34 14l3-3"/>',cloud:'<circle cx="31" cy="17" r="8" fill="#ffcb3d"/><path fill="#9cc6e6" d="M13 38a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.500 8.500 0 0 1 1 17z"/>'};WI.rain='<path fill="#8fb8da" d="M13 31a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.500 8.500 0 0 1 1 17z"/><path stroke="#3d8fd1" stroke-width="3" stroke-linecap="round" d="M16 36l-2 6M25 36l-2 6M34 36l-2 6"/>';WI.snow='<path fill="#a9c5dd" d="M13 31a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.500 8.500 0 0 1 1 17z"/><g fill="#7fb7e3"><circle cx="15" cy="39" r="2.500"/><circle cx="24" cy="42" r="2.500"/><circle cx="33" cy="39" r="2.500"/></g>';
 let wBusy=false,wErr='';const deg=n=>(n>0?'+':n<0?'−':'')+Math.abs(Math.round(n))+'°';
@@ -304,8 +489,8 @@ async function weather(){const c=set().city;if(!c||wBusy)return;wBusy=true;wErr=
 $('wxgo').onclick=weather;$('wxb').onclick=e=>{if(e.target.closest('[data-city]'))settings('s-city')};
 /* ---------- Настройки, навигация ---------- */
 $('s-src').insertAdjacentHTML('beforeend',Object.entries(SRC).map(([k,v])=>`<label class="ck"><input type="checkbox" id="src-${k}">${v}</label>`).join(''));
-function settings(f){const S=set();$('s-city').value=S.city;$('s-wake').value=S.wake;$('s-sleep').value=S.sleep;$('s-lead').value=S.lead;for(const k in SRC)$('src-'+k).checked=S.src[k]!==false;$('sd').showModal();if(f)$(f).focus()}
-$('openset').onclick=()=>settings();$('srcs').onclick=()=>settings('src-start');$('sf').onsubmit=e=>{e.preventDefault();const c=$('s-city').value.trim().slice(0,80),ch=c!==set().city;put('settings',{...set(),k:'set',city:c,wake:$('s-wake').value,sleep:$('s-sleep').value,lead:Math.max(0,+$('s-lead').value||0),src:Object.fromEntries(Object.keys(SRC).map(k=>[k,$('src-'+k).checked]))});$('sd').close();if(ch)weather()};
+function settings(f){const S=set();$('s-city').value=S.city;$('s-buddy').value=S.buddy||'';$('s-news').checked=S.news!==false;$('s-err').textContent='';$('s-wake').value=S.wake;$('s-sleep').value=S.sleep;$('s-lead').value=S.lead;for(const k in SRC)$('src-'+k).checked=S.src[k]!==false;$('sd').showModal();if(f)$(f).focus()}
+$('openset').onclick=()=>settings();$('srcs').onclick=()=>settings('src-start');$('sf').onsubmit=e=>{e.preventDefault();const bn=$('s-buddy').value.trim(),be=bn?nameErr(bn):'';$('s-err').textContent=be;if(be)return $('s-buddy').focus();const c=$('s-city').value.trim().slice(0,80),ch=c!==set().city;put('settings',{...set(),k:'set',buddy:bn,news:$('s-news').checked,city:c,wake:$('s-wake').value,sleep:$('s-sleep').value,lead:Math.max(0,+$('s-lead').value||0),src:Object.fromEntries(Object.keys(SRC).map(k=>[k,$('src-'+k).checked]))});$('sd').close();if(ch)weather()};
 $('theme').onclick=e=>{const t=e.target.dataset.th;if(t){put('settings',{...set(),k:'set',theme:t});sky(true)}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-x]'))e.target.closest('dialog').close();else if(e.target.tagName==='DIALOG'&&e.target.id!=='ed')e.target.close()});
 $('days').onclick=e=>{const c=e.target.closest('.day');if(c)openDay(c.dataset.d,c)};$('back').onclick=closeDay;$('dp').onclick=()=>step(-1);$('dn').onclick=()=>step(1);$('wp').onclick=()=>{wk=plus(wk,-7);week()};$('wn').onclick=()=>{wk=plus(wk,7);week()};$('wn0').onclick=()=>{wk=mon(today());week()};$('add').onclick=$('addd').onclick=()=>edit();
@@ -314,8 +499,25 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT
 const M=$('main');function page(n,b='smooth'){const c=M.querySelectorAll(':scope>section')[n];if(M.scrollWidth>M.clientWidth+4)M.scrollTo({left:c.offsetLeft-M.offsetLeft,behavior:calm()?'instant':b})}
 const mark=()=>{const n=Math.round(M.scrollLeft/(M.clientWidth+16));document.querySelectorAll('[data-pg]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};M.addEventListener('scroll',mark,{passive:true});$('pager').onclick=e=>{if(e.target.dataset.pg)page(+e.target.dataset.pg)};
 let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;page(1,'instant');stars()}sky();mark()});
-function draw(){week();dayView();drawL();drawN();drawT();drawW();flow();drawD()}
-let lastM=-1,lastD=today();function tick(){drawT();const m=nowM();if(m===lastM)return;lastM=m;const d=today();if(d!==lastD){if(wk===mon(lastD))wk=mon(d);lastD=d;week()}sky();flow();dayView();drawL()}
+function draw(){week();dayView();drawL();drawN();drawT();drawW();flow();drawB();drawD();share();drawP()}
+let lastM=-1,lastD=today();function tick(){drawT();buddyTick();const m=nowM();if(m===lastM)return;lastM=m;const d=today();if(d!==lastD){if(wk===mon(lastD))wk=mon(d);lastD=d;week()}sky();flow();dayView();drawL();share()}
+/* ---------- Виджеты ---------- */
+/* v1: t — названия, d — {дата: [[номер названия, начало, минуты]]} без выполненных дел */
+function pack(){const t=[],d={};for(let n=0;n<14;n++){const s=plus(today(),n);d[s]=occ(s).filter(i=>!isDone(i,s)).slice(0,20).map(i=>{const k=i.title.slice(0,60);let x=t.indexOf(k);if(x<0)x=t.push(k)-1;return[x,i.start,i.dur]})}const u=sunTimes(today());return JSON.stringify({v:1,sun:[u.rise,u.set],t,d})}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let wdLast='';function share(){const j=pack();if(j===wdLast)return;wdLast=j;$('wsend').href='scriptable:///run?scriptName=PlanDnya&plan='+encodeURIComponent(btoa(Array.from(new TextEncoder().encode(j),b=>String.fromCharCode(b)).join('')));
+ $('openw').classList.toggle('dot',IOS&&!!LS.get('wsent','')&&LS.get('wsent','')!==j);
+ if('caches'in window&&/^http/.test(location.protocol))caches.open('wd').then(c=>c.put('widget-plan',new Response(j))).then(()=>navigator.serviceWorker?.controller?.postMessage('widget')).catch(()=>{})}
+$('wsend').onclick=()=>{LS.set('wsent',wdLast);$('openw').classList.remove('dot')};
+let wcode='';$('openw').onclick=()=>{$('wbs').prepend($(IOS?'w-ios':'w-pc'));$('w-win').hidden=$('w-pc').hidden=IOS;$('pipgo').hidden=!('documentPictureInPicture'in window);$('pipno').hidden=!$('pipgo').hidden;$('wd').showModal();if(!wcode)fetch('widget-iphone.js').then(r=>r.ok?r.text():'').then(t=>wcode=t).catch(()=>{})};
+$('wcopy').onclick=async()=>{try{if(!wcode)throw 0;await navigator.clipboard.writeText(wcode);$('wcopy').textContent='Код скопирован'}catch{$('wcopy').textContent=wcode?'Не вышло, попробуй ещё раз':'Код не загрузился, проверь интернет'}setTimeout(()=>$('wcopy').textContent='Скопировать код',3500)};
+let pip=null;$('pipgo').onclick=async()=>{if(pip){pip.focus?.();return $('wd').close()}try{pip=await documentPictureInPicture.requestWindow({width:320,height:380})}catch{return toast('Браузер не открыл окошко')}
+ const d=pip.document;d.documentElement.lang='ru';d.title='Todaylist';document.querySelectorAll('link[href*="fonts.googleapis"]').forEach(l=>{const n=d.createElement('link');n.rel='stylesheet';n.href=l.href;d.head.append(n)});const st=d.createElement('style');st.textContent=document.querySelector('style').textContent+`body{background:linear-gradient(var(--s1),var(--s2));padding:12px;display:flex;flex-direction:column;gap:9px}#o{position:absolute;width:58px;height:58px;border-radius:50%;background:var(--orb);box-shadow:0 0 0 9px color-mix(in srgb,var(--orb) 26%,transparent)}#w{position:relative;display:flex;flex-direction:column;gap:9px;flex:1;min-height:0}.k{font:300 34px/1 Unbounded,sans-serif;padding:4px 4px 16px}.c{background:var(--panel);border-radius:16px;padding:10px 12px}.c b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.p{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.p i{display:block;height:100%;background:var(--acc)}.l{flex:1;overflow:auto;padding:4px 12px}.r{display:flex;align-items:center;gap:9px;min-height:38px;border-top:1px solid var(--line)}.r:first-child{border:0}.r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r button{width:32px;min-height:32px;padding:0;border:2px solid var(--acc);border-radius:50%;scale:.72}`;d.head.append(st);
+ d.body.innerHTML='<div id="o"></div><div id="w"><div class="k"></div><div class="c"></div><div class="c l"></div></div>';d.body.onclick=e=>{const b=e.target.closest('[data-f]');if(b)finish(b.dataset.f,today())};pip.addEventListener('pagehide',()=>pip=null);pip.addEventListener('resize',drawP);pip.setInterval(()=>{tick();drawP()},1000);$('wd').close();drawP()};
+function drawP(){if(!pip)return;const d=pip.document,q=x=>d.querySelector(x),R=d.documentElement,k=$('sky').style,s=today(),m=nowM(),L=occ(s).filter(i=>!isDone(i,s)),c=L.filter(i=>i.start<=m&&i.start+i.dur>m).pop(),N=L.filter(i=>i.start>m);R.dataset.t=document.documentElement.dataset.t;['--s1','--s2','--orb'].forEach(v=>R.style.setProperty(v,k.getPropertyValue(v)));
+ q('#o').style.transform=`translate(${(pip.innerWidth-70)*(.08+.84*sunP)}px,${34-34*Math.sin(Math.PI*sunP)}px)`;H(q('.k'),$('clk').textContent);
+ H(q('.c'),(c?`<b>${esc(c.title)}</b><small>до ${hm(c.start+c.dur)}</small><div class="p"><i style="width:${(m-c.start)/c.dur*100}%"></i></div>`:`<b>${N[0]?'Свободно до '+hm(N[0].start):'На сегодня всё'}</b>`)+(T.end?`<small>Таймер ${$('tt').textContent}</small>`:''));
+ H(q('.l'),[...(c?[c]:[]),...N].map(i=>`<div class="r"><b style="font-size:14px">${hm(i.start)}</b><span>${esc(i.title)}</span>${i.type==='task'?`<button data-f="${i.id}" aria-label="Выполнено: ${esc(i.title)}"></button>`:''}</div>`).join('')||'<p class="empty" style="padding:8px 0">Дел больше нет.</p>')}
 function boot(st){stars();draw();sky(true);page(1,'instant');mark();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});setTimeout(()=>new ResizeObserver(()=>sky()).observe(document.querySelector('header')),2500);if(st?.cur)openDay(st.cur);if(st?.F){edit(st.F);F.cat=null;calc()}}
 boot();
 /* ---------- Своё приложение: установка, уведомления, копия ---------- */
@@ -324,7 +526,7 @@ navigator.storage?.persist?.().catch(()=>{});
 let reg=null;if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>reg=r).catch(()=>{});
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('install').hidden=false});addEventListener('appinstalled',()=>$('install').hidden=true);$('install').onclick=async()=>{await ip?.prompt();$('install').hidden=true};
 const NP='Notification'in window&&/^http/.test(location.protocol),np=()=>$('nperm').hidden=!NP||Notification.permission!=='default';np();$('nperm').onclick=()=>Notification.requestPermission().then(np);
-desk={notification:{async show({body}){if(NP&&Notification.permission==='granted'&&reg)await reg.showNotification('План дня',{body,icon:'icon-192.png'})}}};
+desk={notification:{async show({body}){if(NP&&Notification.permission==='granted'&&reg)await reg.showNotification('Todaylist',{body,icon:'icon-192.png'})}}};
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'plan-dnya',docs})],{type:'application/json'}));a.download='plan-dnya-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
 $('imp').onclick=()=>$('impf').click();$('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const old=docs;try{const j=JSON.parse(await f.text());if(j.app!=='plan-dnya'||!j.docs||typeof j.docs!=='object')throw 0;
  const okI=d=>/^\d{4}-\d\d-\d\d$/.test(d.date)&&Number.isFinite(d.start)&&Number.isFinite(d.dur)&&/^(focus|body|home|people)$/.test(d.g),n={};for(const[k,d]of Object.entries(j.docs))if(/^[a-z0-9]+$/.test(k)&&d&&(d.k==='item'?okI(d):/^(note|rem|set)$/.test(d.k)))n[k]=d;

@@ -1,1 +1,53 @@
-{"name":"План дня","short_name":"План дня","lang":"ru","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#a9d8fb","theme_color":"#86ccfb","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "name": "Todaylist",
+ "short_name": "Todaylist",
+ "lang": "ru",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#a9d8fb",
+ "theme_color": "#86ccfb",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "widgets": [
+  {
+   "name": "Todaylist",
+   "short_name": "Todaylist",
+   "description": "Текущее дело и что дальше по плану",
+   "tag": "plan",
+   "template": "plan",
+   "ms_ac_template": "widget-card.json",
+   "data": "widget-data.json",
+   "type": "application/json",
+   "screenshots": [
+    {
+     "src": "widget-shot.png",
+     "sizes": "600x400",
+     "label": "Виджет Todaylist"
+    }
+   ],
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ],
+   "auth": false,
+   "update": 900,
+   "multiple": false
+  }
+ ]
+}

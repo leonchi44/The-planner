@@ -1,0 +1,57 @@
+{
+ "type": "AdaptiveCard",
+ "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+ "version": "1.5",
+ "body": [
+  {
+   "type": "TextBlock",
+   "text": "${head}",
+   "size": "Large",
+   "weight": "Bolder",
+   "wrap": true,
+   "maxLines": 2
+  },
+  {
+   "type": "TextBlock",
+   "text": "${sub}",
+   "isSubtle": true,
+   "spacing": "None",
+   "wrap": true
+  },
+  {
+   "type": "ColumnSet",
+   "$data": "${items}",
+   "spacing": "Small",
+   "columns": [
+    {
+     "type": "Column",
+     "width": "auto",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "${time}",
+       "weight": "Bolder"
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "stretch",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "${title}"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "type": "Action.Execute",
+   "title": "Открыть план",
+   "verb": "open"
+  }
+ ]
+}
