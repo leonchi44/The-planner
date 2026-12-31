@@ -1,4 +1,4 @@
-const C='plan-4',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png','widget-iphone.js','widget-card.json','widget-data.json','facts.json'];
+const C='plan-5',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png','widget-iphone.js','widget-card.json','widget-data.json','facts.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plan-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!(u.origin===location.origin||/^fonts\./.test(u.hostname)))return;
